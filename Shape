@@ -1,0 +1,76 @@
+package work11;
+public abstract class Shape
+{
+    public abstract double calculateArea();
+    public abstract double calculatePerimeter();
+    public void displayShapeInfo()
+    {
+        System.out.println("This is a shape");
+    }
+}
+public class Circle extends Shape implements Drawable
+{
+    private double radius;
+    public Circle(double radius)
+    {
+       this.radius= radius; 
+    }
+    @Override
+    public double calculateArea()
+    {
+        return (22/7) * radius * radius;
+    }
+    @Override
+    public double calculatePerimeter()
+    {
+        return 2 * (22/7) * radius;
+    }
+    @Override
+    public void draw()
+    {
+        System.out.println("Drawing the circle");
+    }
+}
+public class Rectangle extends Shape implements Drawable
+{
+    private double length;
+    private double breadth;
+    public Rectangle(double length, double breadth)
+    {
+        this.length = length;
+        this.breadth = breadth;
+    }
+    @Override
+    public double calculateArea()
+    {
+        return length * breadth;
+    }
+    @Override
+    public double calculatePerimeter()
+    {
+        return 2 * (length + breadth);
+    }
+    @Override
+    public void draw()
+    {
+        System.out.println("Drawing the rectangle");
+    }
+}
+public interface Drawable
+{
+    void draw();
+}
+public class Main {
+    public static void main(String[] args) {
+        Shape[] shapes = new Shape[2];
+        shapes[0] = new Rectangle(5, 3);
+        shapes[1] = new Circle(4);
+        for (Shape shape : shapes) {
+            shape.displayShapeInfo();
+            if (shape instanceof Drawable) {
+                ((Drawable) shape).draw();
+            }
+            System.out.println("-    -");
+        }
+    }
+}
