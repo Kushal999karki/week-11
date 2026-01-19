@@ -1,0 +1,128 @@
+package work11;
+public abstract class Crop {
+    protected String cropName;
+    protected String season;
+    protected double landArea; 
+    public Crop(String cropName, String season, double landArea) {
+        this.cropName = cropName;
+        this.season = season;
+        this.landArea = landArea;
+    }
+    public abstract double calculateYield(); 
+    public abstract double calculateWaterRequirement();  
+    public void displayCropInfo() 
+    {
+        System.out.println("Crop Name: " + cropName);
+        System.out.println("Season: " + season);
+        System.out.println("Land Area: " + landArea + " hectares");
+    }
+}
+public class Wheat extends Crop implements Transportable {
+
+    public Wheat(double landArea) 
+    {
+        super("Wheat", "Winter", landArea);
+    }
+
+    public double calculateYield() 
+    {
+        return landArea * 3.2;
+    }
+
+    public double calculateWaterRequirement() 
+    {
+        return landArea * 70000;
+    }
+
+    public double calculateTransportCost() 
+    {
+        return calculateYield() * 1200;
+    }
+
+    public String getTransportMethod() 
+    {
+        return "Small Truck or Tractor";
+    }
+}
+public class Maize extends Crop implements Transportable {
+
+    public Maize(double landArea) 
+    {
+        super("Maize", "Summer / Hill", landArea);
+    }
+
+    public double calculateYield() 
+    {
+        return landArea * 2.5;
+    }
+
+    public double calculateWaterRequirement() 
+    {
+        return landArea * 40000;
+    }
+
+    public double calculateTransportCost() 
+    {
+        return calculateYield() * 1800;
+    }
+
+    public String getTransportMethod() 
+    {
+        return "Mules or Small Pickup (Hilly Areas)";
+    }
+}
+public class Rice extends Crop implements Transportable 
+{
+    public Rice(double landArea) 
+    {
+        super("Rice", "Monsoon", landArea);
+    }
+
+    public double calculateYield() 
+    {
+        return landArea * 4.0; 
+    }
+
+    public double calculateWaterRequirement() 
+    {
+        return landArea * 120000; 
+    }
+
+    public double calculateTransportCost() 
+    {
+        return calculateYield() * 1500; 
+    }
+
+    public String getTransportMethod()
+    {
+        return "Tractor or Mini Truck (Terai/Rural Roads)";
+    }
+}
+public interface Transportable 
+{
+    double calculateTransportCost();
+    String getTransportMethod();
+}
+public class FarmManagementSystem {
+
+    public static void main(String[] args) {
+
+        Crop[] crops = new Crop[3];
+        crops[0] = new Rice(1.2);  
+        crops[1] = new Wheat(0.8);  
+        crops[2] = new Maize(0.5);  
+
+        for (Crop crop : crops) {
+
+            crop.displayCropInfo();
+            System.out.println("Expected Yield: " + crop.calculateYield() + " tons");
+            System.out.println("Water Requirement: " + crop.calculateWaterRequirement() + " liters");
+
+            Transportable t = (Transportable) crop;
+            System.out.println("Transport Method: " + t.getTransportMethod());
+            System.out.println("Transport Cost: NPR " + t.calculateTransportCost());
+
+            System.out.println(" -     -");
+        }
+    }
+}
